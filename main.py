@@ -644,18 +644,7 @@ button = tk.Button(
 button.place(x=210, y=470)
 
 
-welcome_msg = """ Welcome to LUDO - Player vs Computer! \n
-        Rules of the game:
-- You control the GREEN pieces, computer controls RED, BLUE, and YELLOW
-- Roll the dice and click on your coins to move them
-- Get a six to bring a coin out of home
-- If you get three sixes in a row, your throws are reset
-- Kill opponent coins to get another turn
-- First to get all 4 coins home wins!\n 
-    
-    Good luck against the computer!
-        # Have Fun #
-"""
+welcome_msg = """ Welcome to LUDO Game """
 tkinter.messagebox.showinfo("Welcome", welcome_msg)
 
 top = tk.Toplevel(root)
