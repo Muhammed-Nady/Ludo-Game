@@ -367,7 +367,7 @@ class Dice:
             return
 
         # Give computer time to "think"
-        root.after(500, cls.execute_computer_move)
+        root.after(1500, cls.execute_computer_move)
 
     @classmethod
     def execute_computer_move(cls):
@@ -389,7 +389,7 @@ class Dice:
             if len(Dice.roll) == 0:
                 Dice.set(cls.chance)
             else:
-                root.after(500, cls.execute_computer_move)
+                root.after(1500, cls.execute_computer_move)
             return
 
         # Computer AI strategy

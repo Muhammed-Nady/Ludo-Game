@@ -1,5 +1,4 @@
 class Color:
-
     GREEN = "#0CED2C"
     RED = "#F71313"
     YELLOW = "#FFFF00"
@@ -10,7 +9,6 @@ class Color:
 
 
 class Board:
-
     SQUARE_SIZE = 40
     PANEL_WIDTH = 600
     PANEL_HEIGHT = 640
