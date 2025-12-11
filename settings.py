@@ -27,97 +27,242 @@ class Path:
 
     def __init__(self):
 
-        self.green_path = []
-        self.red_path = []
-        self.blue_path = []
-        self.yellow_path = []
-        self.gx = None
-        self.gy = None
-        self.ry = None
-        self.by = None
-        self.count = None
-
-    def update_coordinates(self, gx, gy, ry, by, count):
-
-        self.gx = gx
-        self.gy = gy
-        self.ry = ry
-        self.by = by
-        self.count = count
-
-    def start_populating(self):
-
-        # 1
-        self.update_coordinates(60, 260, 540, 340, 5)
-        self.direct(pow_index=0, direction="right")
-        # 2
-        self.update_coordinates(260, 220, 340, 380, 5)
-        self.direct(pow_index=3, direction="up")
-        # 3
-        self.update_coordinates(260, 20, 340, 580, 3)
-        self.direct(direction="right")
-        # 4
-        self.update_coordinates(340, 60, 260, 540, 5)
-        self.direct(pow_index=0, direction="down")
-        # 5
-        self.update_coordinates(380, 260, 220, 340, 5)
-        self.direct(pow_index=3, direction="right")
-        # 6
-        self.update_coordinates(580, 260, 20, 340, 3)
-        self.direct(direction="down")
-        # 7
-        self.update_coordinates(540, 340, 60, 260, 5)
-        self.direct(pow_index=0, direction="left")
-        # 8
-        self.update_coordinates(340, 380, 260, 220, 5)
-        self.direct(pow_index=3, direction="down")
-        # 9
-        self.update_coordinates(340, 580, 260, 20, 3)
-        self.direct(direction="left")
-        # 10
-        self.update_coordinates(260, 540, 340, 60, 5)
-        self.direct(pow_index=0, direction="up")
-        # 11
-        self.update_coordinates(220, 340, 380, 260, 6)
-        self.direct(pow_index=3, direction="left")
-        # 12
-        self.update_coordinates(20, 300, 580, 300, 7)
-        self.direct(direction="right")
-
-    def direct_horizontal(self, k, pow_index=-1):
-
-        for i in range(self.count):
-            if i == pow_index:
-                p = 1
-            else:
-                p = 0
-            self.green_path.append((self.gx + k * i * Board.SQUARE_SIZE, self.gy, p))
-            self.red_path.append((self.gy, self.ry - k * i * Board.SQUARE_SIZE, p))
-            self.blue_path.append((self.ry - k * i * Board.SQUARE_SIZE, self.by, p))
-            self.yellow_path.append((self.by, self.gx + k * i * Board.SQUARE_SIZE, p))
-
-    def direct_vertical(self, k, pow_index=-1):
-
-        for i in range(self.count):
-            if i == pow_index:
-                p = 1
-            else:
-                p = 0
-            self.green_path.append((self.gx, self.gy - k * i * Board.SQUARE_SIZE, p))
-            self.red_path.append((self.gy - k * i * Board.SQUARE_SIZE, self.ry, p))
-            self.blue_path.append((self.ry, self.by + k * i * Board.SQUARE_SIZE, p))
-            self.yellow_path.append((self.by + k * i * Board.SQUARE_SIZE, self.gx, p))
-
-    def direct(self, direction, pow_index=-1):
-        if direction == "right":
-            self.direct_horizontal(1, pow_index=pow_index)
-        elif direction == "left":
-            self.direct_horizontal(-1, pow_index=pow_index)
-        elif direction == "down":
-            self.direct_vertical(-1, pow_index=pow_index)
-        else:
-            self.direct_vertical(1, pow_index=pow_index)
+        self.green_path = [
+            (60, 260, 1),
+            (100, 260, 0),
+            (140, 260, 0),
+            (180, 260, 0),
+            (220, 260, 0),
+            (260, 220, 0),
+            (260, 180, 0),
+            (260, 140, 0),
+            (260, 100, 1),
+            (260, 60, 0),
+            (260, 20, 0),
+            (300, 20, 0),
+            (340, 20, 0),
+            (340, 60, 1),
+            (340, 100, 0),
+            (340, 140, 0),
+            (340, 180, 0),
+            (340, 220, 0),
+            (380, 260, 0),
+            (420, 260, 0),
+            (460, 260, 0),
+            (500, 260, 1),
+            (540, 260, 0),
+            (580, 260, 0),
+            (580, 300, 0),
+            (580, 340, 0),
+            (540, 340, 1),
+            (500, 340, 0),
+            (460, 340, 0),
+            (420, 340, 0),
+            (380, 340, 0),
+            (340, 380, 0),
+            (340, 420, 0),
+            (340, 460, 0),
+            (340, 500, 1),
+            (340, 540, 0),
+            (340, 580, 0),
+            (300, 580, 0),
+            (260, 580, 0),
+            (260, 540, 1),
+            (260, 500, 0),
+            (260, 460, 0),
+            (260, 420, 0),
+            (260, 380, 0),
+            (220, 340, 0),
+            (180, 340, 0),
+            (140, 340, 0),
+            (100, 340, 1),
+            (60, 340, 0),
+            (20, 340, 0),
+            (20, 300, 0),
+            (60, 300, 0),
+            (100, 300, 0),
+            (140, 300, 0),
+            (180, 300, 0),
+            (220, 300, 0),
+            (260, 300, 0),
+        ]
+        self.red_path = [
+            (260, 540, 1),
+            (260, 500, 0),
+            (260, 460, 0),
+            (260, 420, 0),
+            (260, 380, 0),
+            (220, 340, 0),
+            (180, 340, 0),
+            (140, 340, 0),
+            (100, 340, 1),
+            (60, 340, 0),
+            (20, 340, 0),
+            (20, 300, 0),
+            (20, 260, 0),
+            (60, 260, 1),
+            (100, 260, 0),
+            (140, 260, 0),
+            (180, 260, 0),
+            (220, 260, 0),
+            (260, 220, 0),
+            (260, 180, 0),
+            (260, 140, 0),
+            (260, 100, 1),
+            (260, 60, 0),
+            (260, 20, 0),
+            (300, 20, 0),
+            (340, 20, 0),
+            (340, 60, 1),
+            (340, 100, 0),
+            (340, 140, 0),
+            (340, 180, 0),
+            (340, 220, 0),
+            (380, 260, 0),
+            (420, 260, 0),
+            (460, 260, 0),
+            (500, 260, 1),
+            (540, 260, 0),
+            (580, 260, 0),
+            (580, 300, 0),
+            (580, 340, 0),
+            (540, 340, 1),
+            (500, 340, 0),
+            (460, 340, 0),
+            (420, 340, 0),
+            (380, 340, 0),
+            (340, 380, 0),
+            (340, 420, 0),
+            (340, 460, 0),
+            (340, 500, 1),
+            (340, 540, 0),
+            (340, 580, 0),
+            (300, 580, 0),
+            (300, 540, 0),
+            (300, 500, 0),
+            (300, 460, 0),
+            (300, 420, 0),
+            (300, 380, 0),
+            (300, 340, 0),
+        ]
+        self.blue_path = [
+            (540, 340, 1),
+            (500, 340, 0),
+            (460, 340, 0),
+            (420, 340, 0),
+            (380, 340, 0),
+            (340, 380, 0),
+            (340, 420, 0),
+            (340, 460, 0),
+            (340, 500, 1),
+            (340, 540, 0),
+            (340, 580, 0),
+            (300, 580, 0),
+            (260, 580, 0),
+            (260, 540, 1),
+            (260, 500, 0),
+            (260, 460, 0),
+            (260, 420, 0),
+            (260, 380, 0),
+            (220, 340, 0),
+            (180, 340, 0),
+            (140, 340, 0),
+            (100, 340, 1),
+            (60, 340, 0),
+            (20, 340, 0),
+            (20, 300, 0),
+            (20, 260, 0),
+            (60, 260, 1),
+            (100, 260, 0),
+            (140, 260, 0),
+            (180, 260, 0),
+            (220, 260, 0),
+            (260, 220, 0),
+            (260, 180, 0),
+            (260, 140, 0),
+            (260, 100, 1),
+            (260, 60, 0),
+            (260, 20, 0),
+            (300, 20, 0),
+            (340, 20, 0),
+            (340, 60, 1),
+            (340, 100, 0),
+            (340, 140, 0),
+            (340, 180, 0),
+            (340, 220, 0),
+            (380, 260, 0),
+            (420, 260, 0),
+            (460, 260, 0),
+            (500, 260, 1),
+            (540, 260, 0),
+            (580, 260, 0),
+            (580, 300, 0),
+            (540, 300, 0),
+            (500, 300, 0),
+            (460, 300, 0),
+            (420, 300, 0),
+            (380, 300, 0),
+            (340, 300, 0),
+        ]
+        self.yellow_path = [
+            (340, 60, 1),
+            (340, 100, 0),
+            (340, 140, 0),
+            (340, 180, 0),
+            (340, 220, 0),
+            (380, 260, 0),
+            (420, 260, 0),
+            (460, 260, 0),
+            (500, 260, 1),
+            (540, 260, 0),
+            (580, 260, 0),
+            (580, 300, 0),
+            (580, 340, 0),
+            (540, 340, 1),
+            (500, 340, 0),
+            (460, 340, 0),
+            (420, 340, 0),
+            (380, 340, 0),
+            (340, 380, 0),
+            (340, 420, 0),
+            (340, 460, 0),
+            (340, 500, 1),
+            (340, 540, 0),
+            (340, 580, 0),
+            (300, 580, 0),
+            (260, 580, 0),
+            (260, 540, 1),
+            (260, 500, 0),
+            (260, 460, 0),
+            (260, 420, 0),
+            (260, 380, 0),
+            (220, 340, 0),
+            (180, 340, 0),
+            (140, 340, 0),
+            (100, 340, 1),
+            (60, 340, 0),
+            (20, 340, 0),
+            (20, 300, 0),
+            (20, 260, 0),
+            (60, 260, 1),
+            (100, 260, 0),
+            (140, 260, 0),
+            (180, 260, 0),
+            (220, 260, 0),
+            (260, 220, 0),
+            (260, 180, 0),
+            (260, 140, 0),
+            (260, 100, 1),
+            (260, 60, 0),
+            (260, 20, 0),
+            (300, 20, 0),
+            (300, 60, 0),
+            (300, 100, 0),
+            (300, 140, 0),
+            (300, 180, 0),
+            (300, 220, 0),
+            (300, 260, 0),
+        ]
 
 
 path = Path()
-path.start_populating()
