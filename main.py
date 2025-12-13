@@ -9,7 +9,6 @@ from board import *
 
 
 class Coin:
-
     def __init__(self, master, x, y, color, path_list, flag, is_computer=False):
         self.canvas = master
         self.curr_x = x
@@ -242,6 +241,55 @@ class Dice:
     append_state = False
 
     @classmethod
+    def evaluate_move(cls, coin, dice_value):
+        """
+        Scoring system for MiniMax (one-step evaluation)
+        Higher score = better move
+        """
+
+        score = 0
+
+        # 1. Reward winning
+        if not coin.is_at_home():
+            if coin.curr_index + dice_value == len(coin.path_list) - 1:
+                score += 1000
+
+        # 2. Reward attacking
+        if coin.is_at_home():
+            target_idx = 0
+        else:
+            target_idx = coin.curr_index + dice_value
+
+        will_attack, enemy_flag, enemy_jdx = coin.can_attack(target_idx)
+        if will_attack:
+            score += 500
+
+        # 3. Reward progress (moving forward)
+        score += (coin.curr_index + dice_value) * 2
+
+        # 4. Add bonus for leaving home
+        if coin.is_at_home() and dice_value == 6:
+            score += 100
+
+        # 5. Penalize moves putting coin on a killing square
+        # Loop through all opponent coins and see if they can kill us next move
+        target_x = coin.path_list[target_idx][0]
+        target_y = coin.path_list[target_idx][1]
+
+        for i in range(4):
+            if i == coin.flag:
+                continue
+
+            for opp in colors[i]:
+                # Opponent can kill if in range 1–6 behind and path is same
+                if opp.curr_index != -1:
+                    if opp.curr_index < target_idx and target_idx - opp.curr_index <= 6:
+                        # Coin risks death
+                        score -= 200
+
+        return score
+
+    @classmethod
     def rolling(cls):
         temp = choice(range(1, 9))
         if temp > 6:
@@ -400,37 +448,21 @@ class Dice:
 
     @classmethod
     def choose_best_move(cls, valid_coins, dice_value, player_flag):
-        """AI logic to choose the best coin to move"""
-        # Priority 1: Move a coin to win
+        """
+        MiniMax-like evaluation: choose the move with highest score.
+        Depth = 1 (only evaluate resulting state)
+        """
+
+        best_coin = None
+        best_score = -9999
+
         for coin in valid_coins:
-            if not coin.is_at_home():
-                if coin.curr_index + dice_value == len(coin.path_list) - 1:
-                    return coin
+            score = cls.evaluate_move(coin, dice_value)
+            if score > best_score:
+                best_score = score
+                best_coin = coin
 
-        # Priority 2: Kill opponent's coin
-        for coin in valid_coins:
-            if coin.is_at_home():
-                target_idx = 0
-            else:
-                target_idx = coin.curr_index + dice_value
-
-            attack_result = coin.can_attack(target_idx)
-            if attack_result[0]:
-                return coin
-
-        # Priority 3: Move coin that's furthest along
-        non_home_coins = [c for c in valid_coins if not c.is_at_home()]
-        if non_home_coins:
-            return max(non_home_coins, key=lambda c: c.curr_index)
-
-        # Priority 4: Get a coin out of home if possible (dice = 6)
-        if dice_value == 6:
-            home_coins = [c for c in valid_coins if c.is_at_home()]
-            if home_coins:
-                return choice(home_coins)
-
-        # Default: random valid coin
-        return choice(valid_coins)
+        return best_coin
 
     @classmethod
     def remove(cls):
