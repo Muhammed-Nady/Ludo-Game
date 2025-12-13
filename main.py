@@ -390,7 +390,7 @@ class Dice:
 
             # If it's computer's turn, make it play automatically
             if cls.chance != 0:  # Not player's turn (Green is player = 0)
-                root.after(1000, cls.computer_play)
+                root.after(1500, cls.computer_play)
 
     @classmethod
     def computer_play(cls):

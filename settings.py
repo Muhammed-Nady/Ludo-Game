@@ -4,7 +4,7 @@ class Color:
     YELLOW = "#FFFF00"
     BLUE = "#3575EC"
     DEFAULT = "#E9E9E9"
-    CYAN = "#4EB1BA"
+    CYAN = "#4E86BA"
     GRAY = "#A9A9A9"
 
 
@@ -26,7 +26,6 @@ class Text:
 class Path:
 
     def __init__(self):
-
         self.green_path = [
             (60, 260, 1),
             (100, 260, 0),
